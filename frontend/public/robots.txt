@@ -22,3 +22,4 @@ Allow: /property/
 Allow: /contact
 Allow: /comparison
 
+
