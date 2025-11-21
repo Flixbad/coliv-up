@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://colivup.com/sitemap.xml
+
+# Disallow admin and private areas
+Disallow: /admin/
+Disallow: /proprietaire/
+Disallow: /dashboard/
+Disallow: /profile/
+Disallow: /messaging/
+Disallow: /notifications/
+Disallow: /favorites/
+Disallow: /search-history/
+Disallow: /login
+Disallow: /register
+
+# Allow public pages
+Allow: /
+Allow: /property/
+Allow: /contact
+Allow: /comparison
+

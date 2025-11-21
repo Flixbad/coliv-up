@@ -1,0 +1,89 @@
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <header class="mb-8 flex items-center justify-between">
+    <div>
+      <h1 class="text-4xl font-extrabold text-gray-900 mb-2 flex items-center gap-3">
+        <svg class="w-10 h-10 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+        </svg>
+        Notifications
+        @if (unreadCount() > 0) {
+          <span class="px-3 py-1 bg-red-500 text-white rounded-full text-sm font-bold">{{ unreadCount() }}</span>
+        }
+      </h1>
+      <p class="text-gray-600">Restez informé des nouvelles propriétés</p>
+    </div>
+    @if (unreadCount() > 0) {
+      <button
+        (click)="markAllRead()"
+        class="px-4 py-2 bg-gray-200 text-gray-700 rounded-xl font-bold hover:bg-gray-300 transition-all"
+      >
+        Tout marquer comme lu
+      </button>
+    }
+  </header>
+
+  @if (loading()) {
+    <div class="text-center py-12">
+      <p class="text-gray-500">Chargement...</p>
+    </div>
+  } @else if (notifications().length === 0) {
+    <div class="text-center py-20 bg-white rounded-2xl shadow-xl border-2 border-gray-200">
+      <svg class="w-24 h-24 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+      </svg>
+      <p class="text-gray-500 text-xl font-medium mb-2">Aucune notification</p>
+      <p class="text-gray-400">Vous serez notifié quand de nouvelles propriétés correspondant à vos critères seront disponibles</p>
+    </div>
+  } @else {
+    <div class="space-y-4">
+      @for (notification of notifications(); track notification.id) {
+        <div
+          class="bg-white rounded-2xl shadow-xl border-2 p-6 transition-all"
+          [class.border-gray-200]="notification.read"
+          [class.border-purple-300]="!notification.read"
+          [class.bg-purple-50]="!notification.read"
+        >
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0">
+              <div class="p-3 rounded-full {{ getTypeColor(notification.type) }}">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="getTypeIcon(notification.type)"/>
+                </svg>
+              </div>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-start justify-between">
+                <div>
+                  <h3 class="text-lg font-bold text-gray-900 mb-1">{{ notification.title }}</h3>
+                  @if (notification.message) {
+                    <p class="text-gray-600 mb-3">{{ notification.message }}</p>
+                  }
+                  @if (notification.property) {
+                    <p class="text-sm text-gray-500 mb-3">
+                      Propriété: <span class="font-semibold">{{ notification.property.name }}</span>
+                    </p>
+                  }
+                  <p class="text-xs text-gray-400">{{ notification.createdAt | date:'dd/MM/yyyy à HH:mm' }}</p>
+                </div>
+                @if (!notification.read) {
+                  <button
+                    (click)="markRead(notification.id)"
+                    class="px-3 py-1 text-xs bg-purple-100 text-purple-700 rounded-lg font-semibold hover:bg-purple-200 transition-all"
+                  >
+                    Marquer comme lu
+                  </button>
+                }
+              </div>
+              @if (notification.link) {
+                <a [routerLink]="notification.link" class="inline-block mt-4 px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl font-bold hover:from-purple-700 hover:to-pink-700 transition-all">
+                  Voir plus
+                </a>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>
+

@@ -1,0 +1,173 @@
+<header class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-14 sm:h-16">
+      <a routerLink="/" class="text-xl sm:text-2xl font-bold text-gray-900 hover:text-gray-700 transition-colors">
+        Coliv'up
+      </a>
+      <nav class="flex items-center gap-2 sm:gap-4">
+        <button
+          (click)="themeService.toggleTheme()"
+          class="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
+          [attr.aria-label]="themeService.isDarkMode() ? 'Activer le mode clair' : 'Activer le mode sombre'"
+          title="Mode sombre"
+        >
+          @if (themeService.isDarkMode()) {
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          } @else {
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          }
+        </button>
+        <a routerLink="/" class="hidden sm:inline-block text-gray-600 hover:text-gray-900 font-medium transition-colors text-sm sm:text-base">
+          Résidences
+        </a>
+        <a routerLink="/comparison" class="hidden sm:flex items-center gap-1 text-gray-600 hover:text-gray-900 font-medium transition-colors text-sm sm:text-base">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/>
+          </svg>
+          Comparer
+        </a>
+        @if (currentUser(); as user) {
+          <a routerLink="/favorites" class="hidden sm:flex items-center gap-1 relative text-gray-600 hover:text-gray-900 font-medium transition-colors text-sm sm:text-base">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+            <span class="hidden lg:inline">Favoris</span>
+          </a>
+        <a routerLink="/dashboard" class="hidden sm:inline-block text-gray-600 hover:text-gray-900 font-medium transition-colors text-sm sm:text-base">
+          Mes réservations
+        </a>
+        <a routerLink="/messaging" class="hidden sm:flex items-center gap-1 relative text-gray-600 hover:text-gray-900 font-medium transition-colors text-sm sm:text-base">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+          <span class="hidden lg:inline">Messages</span>
+        </a>
+          @if (isAdmin()) {
+            <a routerLink="/admin" class="hidden sm:inline-block text-gray-600 hover:text-gray-900 font-medium transition-colors text-sm sm:text-base">
+              Administration
+            </a>
+          }
+          @if (isProprietaire()) {
+            <a routerLink="/proprietaire" class="hidden sm:inline-block text-gray-600 hover:text-gray-900 font-medium transition-colors text-sm sm:text-base">
+              Mes propriétés
+            </a>
+          }
+          <div class="relative" #dropdown>
+            <button
+              type="button"
+              (click)="toggleDropdown()"
+              class="flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2 rounded-full"
+            >
+              <div class="relative">
+                @if (user.photo) {
+                  <img 
+                    [src]="user.photo" 
+                    [alt]="(user.firstName || '') + ' ' + (user.lastName || '')"
+                    class="w-10 h-10 rounded-full object-cover border-2 border-gray-300 hover:border-gray-400 transition-colors"
+                  />
+                } @else {
+                  <div class="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-gray-600 font-semibold text-sm">
+                    {{ (user.firstName?.[0] || user.lastName?.[0] || user.email?.[0] || 'U').toUpperCase() }}
+                  </div>
+                }
+                @if (hasUnreadNotifications()) {
+                  <span 
+                    class="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-red-500 rounded-full border-2 border-white flex items-center justify-center px-1 shadow-lg animate-pulse"
+                    [attr.aria-label]="unreadNotificationsCount() + ' notification(s) non lue(s)'"
+                    [title]="unreadNotificationsCount() + ' notification(s) non lue(s)'"
+                  >
+                    @if (unreadNotificationsCount() > 9) {
+                      <span class="text-[9px] font-bold text-white leading-none">9+</span>
+                    } @else if (unreadNotificationsCount() > 0) {
+                      <span class="text-[9px] font-bold text-white leading-none">{{ unreadNotificationsCount() }}</span>
+                    } @else {
+                      <span class="w-2 h-2 bg-white rounded-full"></span>
+                    }
+                  </span>
+                }
+              </div>
+              <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            @if (dropdownOpen()) {
+              <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50">
+                <div class="px-4 py-2 border-b border-gray-200">
+                  <p class="text-sm font-semibold text-gray-900">
+                    {{ (user.firstName || '') + ' ' + (user.lastName || '') || 'Utilisateur' }}
+                  </p>
+                  <p class="text-xs text-gray-500">{{ user.email || '' }}</p>
+                </div>
+                <a 
+                  routerLink="/favorites" 
+                  (click)="closeDropdown()"
+                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors flex items-center gap-2"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                  </svg>
+                  Mes favoris
+                </a>
+                <a 
+                  routerLink="/search-history" 
+                  (click)="closeDropdown()"
+                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors flex items-center gap-2"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  Historique
+                </a>
+                <a 
+                  routerLink="/notifications" 
+                  (click)="closeDropdown()"
+                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors flex items-center gap-2"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                  </svg>
+                  Notifications
+                </a>
+                <div class="border-t border-gray-200 my-1"></div>
+                <a 
+                  routerLink="/profile" 
+                  (click)="closeDropdown()"
+                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+                >
+                  Modifier le profil
+                </a>
+                <button 
+                  type="button"
+                  (click)="logout(); closeDropdown()"
+                  class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
+                >
+                  Déconnexion
+                </button>
+              </div>
+            }
+          </div>
+        } @else {
+          <a routerLink="/login" class="text-gray-600 hover:text-gray-900 font-medium transition-colors text-sm sm:text-base">
+            Connexion
+          </a>
+          <a 
+            routerLink="/register" 
+            class="px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800 transition-colors"
+          >
+            Inscription
+          </a>
+        }
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 min-h-[calc(100vh-4rem)]">
+  <router-outlet />
+</main>
+
+<app-footer></app-footer>

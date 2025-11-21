@@ -1,0 +1,150 @@
+<div class="bg-white rounded-2xl shadow-xl border-2 border-purple-100 p-6">
+  <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+    </svg>
+    Laisser un avis
+  </h3>
+
+  <form [formGroup]="reviewForm" (ngSubmit)="submit()" class="space-y-6">
+    <!-- Note globale -->
+    <div>
+      <label class="block text-sm font-semibold text-gray-700 mb-2">Note globale *</label>
+      <div class="flex items-center gap-2">
+        @for (i of [1,2,3,4,5]; track i) {
+          <button
+            type="button"
+            (click)="setRating('rating', i)"
+            class="p-1 transition-transform hover:scale-110"
+          >
+            @if (i <= getRatingStars(reviewForm.get('rating')?.value || 0).filled) {
+              <svg class="w-8 h-8 text-yellow-400 fill-current" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+            } @else {
+              <svg class="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 20 20">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+              </svg>
+            }
+          </button>
+        }
+        <span class="text-sm text-gray-600 ml-2">{{ reviewForm.get('rating')?.value || 0 }}/5</span>
+      </div>
+      @if (reviewForm.get('rating')?.invalid && reviewForm.get('rating')?.touched) {
+        <p class="text-red-500 text-xs mt-1">La note globale est requise</p>
+      }
+    </div>
+
+    <!-- Notes détaillées -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- Propreté -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-2">Propreté *</label>
+        <div class="flex items-center gap-1">
+          @for (i of [1,2,3,4,5]; track i) {
+            <button
+              type="button"
+              (click)="setRating('cleanlinessRating', i)"
+              class="p-0.5 transition-transform hover:scale-110"
+            >
+              @if (i <= getRatingStars(reviewForm.get('cleanlinessRating')?.value || 0).filled) {
+                <svg class="w-6 h-6 text-yellow-400 fill-current" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                </svg>
+              } @else {
+                <svg class="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 20 20">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                </svg>
+              }
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Emplacement -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-2">Emplacement *</label>
+        <div class="flex items-center gap-1">
+          @for (i of [1,2,3,4,5]; track i) {
+            <button
+              type="button"
+              (click)="setRating('locationRating', i)"
+              class="p-0.5 transition-transform hover:scale-110"
+            >
+              @if (i <= getRatingStars(reviewForm.get('locationRating')?.value || 0).filled) {
+                <svg class="w-6 h-6 text-yellow-400 fill-current" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                </svg>
+              } @else {
+                <svg class="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 20 20">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                </svg>
+              }
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Rapport qualité/prix -->
+      <div>
+        <label class="block text-sm font-semibold text-gray-700 mb-2">Qualité/Prix *</label>
+        <div class="flex items-center gap-1">
+          @for (i of [1,2,3,4,5]; track i) {
+            <button
+              type="button"
+              (click)="setRating('valueRating', i)"
+              class="p-0.5 transition-transform hover:scale-110"
+            >
+              @if (i <= getRatingStars(reviewForm.get('valueRating')?.value || 0).filled) {
+                <svg class="w-6 h-6 text-yellow-400 fill-current" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                </svg>
+              } @else {
+                <svg class="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 20 20">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                </svg>
+              }
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Commentaire -->
+    <div>
+      <label class="block text-sm font-semibold text-gray-700 mb-2">Votre avis *</label>
+      <textarea
+        formControlName="comment"
+        rows="6"
+        placeholder="Partagez votre expérience avec cette résidence..."
+        class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all resize-none"
+      ></textarea>
+      @if (reviewForm.get('comment')?.invalid && reviewForm.get('comment')?.touched) {
+        <p class="text-red-500 text-xs mt-1">
+          Le commentaire est requis et doit contenir au moins 10 caractères
+        </p>
+      }
+    </div>
+
+    <!-- Bouton de soumission -->
+    <button
+      type="submit"
+      [disabled]="reviewForm.invalid || submitting()"
+      class="w-full px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl font-bold hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+    >
+      @if (submitting()) {
+        <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <span>Envoi en cours...</span>
+      } @else {
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+        </svg>
+        <span>Publier mon avis</span>
+      }
+    </button>
+  </form>
+</div>
+

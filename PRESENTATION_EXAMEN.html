@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Présentation Examen - Coliv'up</title>
+    <style>
+        @page {
+            margin: 2cm;
+        }
+        body {
+            font-family: 'Calibri', 'Arial', sans-serif;
+            font-size: 12pt;
+            line-height: 1.8;
+            color: #333;
+            max-width: 21cm;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #8B5CF6;
+            font-size: 28pt;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #8B5CF6;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        h2 {
+            color: #6366F1;
+            font-size: 20pt;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #E5E7EB;
+            padding-bottom: 8px;
+            background-color: #F9FAFB;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        h3 {
+            color: #4B5563;
+            font-size: 16pt;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+        h4 {
+            color: #6B7280;
+            font-size: 14pt;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 35px;
+        }
+        li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+        code {
+            background-color: #F3F4F6;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 11pt;
+            color: #DC2626;
+        }
+        .highlight-box {
+            background-color: #FEF3C7;
+            border-left: 5px solid #F59E0B;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .info-box {
+            background-color: #DBEAFE;
+            border-left: 5px solid #3B82F6;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .success-box {
+            background-color: #D1FAE5;
+            border-left: 5px solid #10B981;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        .tech-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .tech-item {
+            background-color: #F9FAFB;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #E5E7EB;
+        }
+        .tech-item strong {
+            color: #8B5CF6;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .page-break {
+            page-break-before: always;
+        }
+        .timing {
+            background-color: #FEE2E2;
+            border-left: 5px solid #EF4444;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #D1D5DB;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #F3F4F6;
+            font-weight: bold;
+            color: #1F2937;
+        }
+    </style>
+</head>
+<body>
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h1>PRÉSENTATION PROJET COLIV'UP</h1>
+        <p style="font-size: 16pt; color: #6B7280;"><strong>Examen - 35 minutes</strong></p>
+        <p style="font-size: 14pt; color: #9CA3AF;">Guide de présentation et réponses aux questions</p>
+    </div>
+
+    <div class="timing">
+        ⏱️ <strong>Durée totale : 35 minutes</strong> - Structure recommandée pour la présentation
+    </div>
+
+    <div class="page-break"></div>
+
+    <h1>PARTIE 1 : INTRODUCTION ET CONTEXTE (5 minutes)</h1>
+
+    <h2>1.1 Présentation du projet</h2>
+
+    <div class="info-box">
+        <h3>📋 Points à mentionner :</h3>
+        <ul>
+            <li><strong>Nom du projet :</strong> Coliv'up</li>
+            <li><strong>Type :</strong> Plateforme web complète de gestion et réservation de colocations</li>
+            <li><strong>Public cible :</strong> Étudiants et jeunes professionnels</li>
+            <li><strong>Objectif :</strong> Faciliter la mise en relation entre propriétaires et locataires</li>
+            <li><strong>Durée de développement :</strong> Projet de fin de formation</li>
+        </ul>
+    </div>
+
+    <h3>💬 Script de présentation :</h3>
+    <p><em>"Bonjour, je vais vous présenter mon projet de fin de formation : Coliv'up. Il s'agit d'une plateforme web complète développée pour faciliter la recherche et la réservation de colocations. La plateforme s'adresse principalement aux étudiants et jeunes professionnels qui cherchent des solutions de logement flexibles et abordables.</em></p>
+
+    <p><em>Le projet a été développé avec une architecture moderne séparant le frontend et le backend, permettant une meilleure maintenabilité et évolutivité. J'ai choisi cette approche car elle permet de développer les deux parties indépendamment et de faciliter le travail en équipe."</em></p>
+
+    <h2>1.2 Problématique et besoins</h2>
+
+    <ul>
+        <li><strong>Besoin identifié :</strong> Simplifier la recherche de colocations pour les étudiants</li>
+        <li><strong>Problème résolu :</strong> Centralisation des offres, gestion automatisée des réservations</li>
+        <li><strong>Valeur ajoutée :</strong> Interface moderne, système d'avis, messagerie intégrée</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <h1>PARTIE 2 : ARCHITECTURE ET TECHNOLOGIES (10 minutes)</h1>
+
+    <h2>2.1 Architecture générale</h2>
+
+    <div class="highlight-box">
+        <h3>🏗️ Architecture choisie : SPA (Single Page Application) avec API REST</h3>
+        <p><strong>Pourquoi cette architecture ?</strong></p>
+        <ul>
+            <li>Séparation claire des responsabilités (frontend/backend)</li>
+            <li>Scalabilité : possibilité de développer une app mobile plus tard</li>
+            <li>Performance : chargement initial puis navigation rapide</li>
+            <li>Maintenabilité : code organisé et modulaire</li>
+        </ul>
+    </div>
+
+    <h3>Schéma de l'architecture :</h3>
+    <pre style="background-color: #F3F4F6; padding: 20px; border-radius: 8px; border-left: 4px solid #8B5CF6;">
+┌─────────────────┐
+│   Frontend      │
+│   Angular 18    │  ← Interface utilisateur
+│   TypeScript    │
+└────────┬────────┘
+         │ HTTP/REST
+         │ JSON
+         ▼
+┌─────────────────┐
+│   Backend       │
+│   Symfony 7.1   │  ← Logique métier
+│   PHP 8.2+      │
+└────────┬────────┘
+         │
+         ▼
+┌─────────────────┐
+│   Base de       │
+│   données       │
+│   PostgreSQL    │  ← Stockage des données
+└─────────────────┘
+    </pre>
+
+    <h2>2.2 Stack technique complète</h2>
+
+    <h3>Frontend (Angular)</h3>
+    <div class="tech-list">
+        <div class="tech-item">
+            <strong>Angular 18</strong>
+            <p>Framework JavaScript moderne avec TypeScript. Utilisation des Standalone Components (pas de NgModules).</p>
+        </div>
+        <div class="tech-item">
+            <strong>TypeScript 5.8</strong>
+            <p>Typage statique pour plus de sécurité et de maintenabilité du code.</p>
+        </div>
+        <div class="tech-item">
+            <strong>Tailwind CSS 3.4</strong>
+            <p>Framework CSS utility-first pour un design rapide et responsive.</p>
+        </div>
+        <div class="tech-item">
+            <strong>RxJS 7.8</strong>
+            <p>Programmation réactive pour gérer les flux de données asynchrones.</p>
+        </div>
+        <div class="tech-item">
+            <strong>Leaflet 1.9</strong>
+            <p>Bibliothèque JavaScript pour afficher des cartes interactives.</p>
+        </div>
+        <div class="tech-item">
+            <strong>Angular Router</strong>
+            <p>Système de routing avec guards pour la protection des routes.</p>
+        </div>
+    </div>
+
+    <h3>Backend (Symfony)</h3>
+    <div class="tech-list">
+        <div class="tech-item">
+            <strong>Symfony 7.1</strong>
+            <p>Framework PHP moderne, robuste et sécurisé. Architecture MVC.</p>
+        </div>
+        <div class="tech-item">
+            <strong>PHP 8.2+</strong>
+            <p>Version récente avec amélioration des performances et nouvelles fonctionnalités.</p>
+        </div>
+        <div class="tech-item">
+            <strong>Doctrine ORM 3.5</strong>
+            <p>ORM pour gérer la base de données de manière orientée objet.</p>
+        </div>
+        <div class="tech-item">
+            <strong>Lexik JWT Bundle 3.1</strong>
+            <p>Authentification par tokens JWT (JSON Web Tokens) pour la sécurité.</p>
+        </div>
+        <div class="tech-item">
+            <strong>API Platform</strong>
+            <p>Framework pour créer rapidement des APIs REST (utilisé partiellement).</p>
+        </div>
+        <div class="tech-item">
+            <strong>Nelmio CORS Bundle</strong>
+            <p>Gestion des en-têtes CORS pour permettre les requêtes cross-origin.</p>
+        </div>
+    </div>
+
+    <h3>Base de données et outils</h3>
+    <ul>
+        <li><strong>PostgreSQL/MySQL :</strong> Base de données relationnelle</li>
+        <li><strong>Doctrine Migrations :</strong> Gestion des versions de schéma de base de données</li>
+        <li><strong>Doctrine Fixtures :</strong> Peuplement de la base avec des données de test</li>
+        <li><strong>Git :</strong> Gestion de version</li>
+        <li><strong>Composer :</strong> Gestionnaire de dépendances PHP</li>
+        <li><strong>npm :</strong> Gestionnaire de dépendances JavaScript</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <h2>2.3 Pourquoi ces choix techniques ?</h2>
+
+    <h3>Angular vs React/Vue</h3>
+    <ul>
+        <li><strong>Angular :</strong> Framework complet avec tout inclus (routing, forms, HTTP client)</li>
+        <li><strong>TypeScript natif :</strong> Meilleure sécurité de type</li>
+        <li><strong>Architecture structurée :</strong> Facilite le développement d'applications complexes</li>
+        <li><strong>Standalone Components :</strong> Approche moderne sans NgModules</li>
+    </ul>
+
+    <h3>Symfony vs Laravel</h3>
+    <ul>
+        <li><strong>Symfony :</strong> Plus flexible et modulaire</li>
+        <li><strong>Doctrine ORM :</strong> Plus puissant que Eloquent pour des relations complexes</li>
+        <li><strong>Composants réutilisables :</strong> Architecture en bundles</li>
+        <li><strong>Standards PSR :</strong> Respect des standards PHP</li>
+    </ul>
+
+    <h3>JWT vs Sessions</h3>
+    <ul>
+        <li><strong>JWT :</strong> Stateless, idéal pour les APIs REST</li>
+        <li><strong>Scalabilité :</strong> Pas besoin de stocker les sessions côté serveur</li>
+        <li><strong>Cross-domain :</strong> Fonctionne facilement avec plusieurs domaines</li>
+        <li><strong>Sécurité :</strong> Tokens signés et expirables</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <h1>PARTIE 3 : FONCTIONNALITÉS PRINCIPALES (10 minutes)</h1>
+
+    <h2>3.1 Système d'authentification</h2>
+
+    <h3>Implémentation technique :</h3>
+    <ul>
+        <li><strong>Inscription :</strong> Formulaire avec validation côté client et serveur</li>
+        <li><strong>Connexion :</strong> Vérification des identifiants, génération de token JWT</li>
+        <li><strong>Hashage :</strong> Mots de passe hashés avec bcrypt (algorithme de hachage unidirectionnel)</li>
+        <li><strong>Guards Angular :</strong> Protection des routes selon les rôles (authGuard, adminGuard, proprietaireGuard)</li>
+        <li><strong>Interceptors HTTP :</strong> Ajout automatique du token JWT dans les en-têtes</li>
+    </ul>
+
+    <div class="info-box">
+        <h4>💡 Point technique important :</h4>
+        <p>Le token JWT contient les informations de l'utilisateur (ID, email, rôles) et expire après un certain temps. À chaque requête, le backend vérifie la validité du token avant d'autoriser l'accès.</p>
+    </div>
+
+    <h2>3.2 Gestion des propriétés et unités</h2>
+
+    <h3>Fonctionnalités développées :</h3>
+    <ul>
+        <li><strong>CRUD complet :</strong> Création, lecture, modification, suppression</li>
+        <li><strong>Upload de photos :</strong> Service dédié avec validation (type, taille)</li>
+        <li><strong>Recherche et filtrage :</strong> Par ville, pays, disponibilité</li>
+        <li><strong>Affichage carte :</strong> Intégration Leaflet avec marqueurs personnalisés</li>
+        <li><strong>Galerie photo :</strong> Lightbox pour visualisation</li>
+    </ul>
+
+    <h3>Structure des données :</h3>
+    <pre style="background-color: #F3F4F6; padding: 15px; border-radius: 8px;">
+Property (Propriété)
+├── Informations générales (nom, description, adresse)
+├── Coordonnées GPS (latitude, longitude)
+├── Photos multiples
+├── Équipements (array)
+└── Units (Unités)
+    ├── Label, superficie, chambres
+    ├── Loyer mensuel
+    ├── Statut (available, occupied, maintenance)
+    └── Photos
+    </pre>
+
+    <h2>3.3 Système de réservation</h2>
+
+    <h3>Processus technique :</h3>
+    <ol>
+        <li><strong>Demande (PENDING) :</strong>
+            <ul>
+                <li>Validation des dates (ordre, disponibilité)</li>
+                <li>Vérification des conflits avec autres réservations</li>
+                <li>Calcul des jours ouvrés (excluant week-ends)</li>
+                <li>Création de la réservation en base</li>
+                <li>Création d'une notification pour le propriétaire</li>
+            </ul>
+        </li>
+        <li><strong>Validation (CONFIRMED) :</strong>
+            <ul>
+                <li>Mise à jour du statut</li>
+                <li>Blocage des dates pour l'unité</li>
+                <li>Envoi de notifications</li>
+            </ul>
+        </li>
+        <li><strong>Refus (CANCELLED) :</strong>
+            <ul>
+                <li>Mise à jour du statut</li>
+                <li>Libération des dates</li>
+                <li>Notification au locataire</li>
+            </ul>
+        </li>
+    </ol>
+
+    <div class="highlight-box">
+        <h4>🔒 Sécurité dans les réservations :</h4>
+        <p>Vérification systématique des conflits de dates avant validation. Utilisation de requêtes SQL optimisées avec Doctrine pour garantir l'intégrité des données.</p>
+    </div>
+
+    <h2>3.4 Système d'avis et de notes</h2>
+
+    <h3>Fonctionnalités :</h3>
+    <ul>
+        <li><strong>Notation multi-critères :</strong> Note globale, propreté, emplacement, rapport qualité/prix</li>
+        <li><strong>Commentaires :</strong> Texte obligatoire avec validation</li>
+        <li><strong>Photos :</strong> Upload multiple avec validation</li>
+        <li><strong>Modération :</strong> Avis en attente d'approbation par l'admin</li>
+        <li><strong>Réponses propriétaires :</strong> Possibilité de répondre aux avis</li>
+        <li><strong>Calcul automatique :</strong> Note moyenne et nombre total d'avis</li>
+    </ul>
+
+    <h2>3.5 Messagerie interne</h2>
+
+    <h3>Implémentation :</h3>
+    <ul>
+        <li><strong>Conversations :</strong> Création automatique lors du contact propriétaire</li>
+        <li><strong>Messages :</strong> Stockage en base de données</li>
+        <li><strong>Temps réel :</strong> Polling (vérification périodique) pour nouveaux messages</li>
+        <li><strong>Indicateurs :</strong> Messages non lus, compteur de conversations</li>
+        <li><strong>Suppression :</strong> Possibilité de supprimer une conversation</li>
+    </ul>
+
+    <div class="info-box">
+        <h4>💡 Pourquoi le polling plutôt que WebSockets ?</h4>
+        <p>Le polling est plus simple à implémenter et suffisant pour ce projet. Les WebSockets seraient plus adaptés pour une application avec beaucoup plus d'utilisateurs simultanés.</p>
+    </div>
+
+    <h2>3.6 Fonctionnalités avancées</h2>
+
+    <ul>
+        <li><strong>Favoris :</strong> Stockage en base, accessible depuis le profil</li>
+        <li><strong>Comparaison :</strong> Jusqu'à 3 propriétés côte à côte</li>
+        <li><strong>Historique de recherche :</strong> Enregistrement automatique des recherches</li>
+        <li><strong>Notifications :</strong> Système complet avec compteur et page dédiée</li>
+        <li><strong>Mode sombre :</strong> Basculement avec sauvegarde de préférence (localStorage)</li>
+        <li><strong>Calendrier de disponibilité :</strong> Affichage mensuel avec sélection d'unité</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <h1>PARTIE 4 : SÉCURITÉ ET PERFORMANCES (5 minutes)</h1>
+
+    <h2>4.1 Sécurité implémentée</h2>
+
+    <h3>Authentification et autorisation :</h3>
+    <ul>
+        <li><strong>JWT avec expiration :</strong> Tokens qui expirent après un délai</li>
+        <li><strong>Hashage bcrypt :</strong> Mots de passe jamais stockés en clair</li>
+        <li><strong>Protection des routes :</strong> Guards Angular + Security Symfony</li>
+        <li><strong>Validation des tokens :</strong> Vérification à chaque requête</li>
+    </ul>
+
+    <h3>Protection des données :</h3>
+    <ul>
+        <li><strong>Validation serveur :</strong> Symfony Validator pour toutes les données</li>
+        <li><strong>Sanitization :</strong> Nettoyage des entrées utilisateur</li>
+        <li><strong>Requêtes paramétrées :</strong> Doctrine prépare les requêtes (protection SQL injection)</li>
+        <li><strong>CSRF :</strong> Protection sur les formulaires</li>
+    </ul>
+
+    <h3>Upload de fichiers :</h3>
+    <ul>
+        <li><strong>Validation type :</strong> Images uniquement (JPEG, PNG)</li>
+        <li><strong>Validation taille :</strong> Maximum 5 Mo par fichier</li>
+        <li><strong>Noms uniques :</strong> Génération avec uniqid() pour éviter les conflits</li>
+        <li><strong>Stockage sécurisé :</strong> Dossier hors de la racine web publique</li>
+    </ul>
+
+    <h2>4.2 Optimisations de performance</h2>
+
+    <ul>
+        <li><strong>Lazy loading :</strong> Images chargées à la demande</li>
+        <li><strong>Requêtes optimisées :</strong> Eager loading Doctrine pour éviter N+1 queries</li>
+        <li><strong>Change Detection :</strong> OnPush strategy dans Angular pour réduire les vérifications</li>
+        <li><strong>Signals Angular :</strong> Utilisation des Signals pour une réactivité optimisée</li>
+        <li><strong>Pagination :</strong> Possibilité d'ajouter une pagination si nécessaire</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <h1>PARTIE 5 : DÉFIS ET SOLUTIONS (3 minutes)</h1>
+
+    <h2>5.1 Défis techniques rencontrés</h2>
+
+    <h3>1. Gestion des disponibilités</h3>
+    <div class="info-box">
+        <p><strong>Problème :</strong> Comment gérer les réservations en attente qui ne doivent pas bloquer d'autres demandes, mais qui doivent être prises en compte dans le calcul des disponibilités ?</p>
+        <p><strong>Solution :</strong> Utilisation de deux compteurs : un "réel" (réservations confirmées) et un "prévisionnel" (incluant les demandes en attente). Le système vérifie le compteur prévisionnel avant d'autoriser une nouvelle demande.</p>
+    </div>
+
+    <h3>2. Upload de fichiers multiples</h3>
+    <div class="info-box">
+        <p><strong>Problème :</strong> Gérer l'upload de plusieurs photos pour une propriété ou une unité, avec validation et stockage sécurisé.</p>
+        <p><strong>Solution :</strong> Création d'un service FileUploadService dédié qui gère la validation, le renommage et le stockage. Utilisation de FormData pour envoyer les fichiers.</p>
+    </div>
+
+    <h3>3. Synchronisation frontend/backend</h3>
+    <div class="info-box">
+        <p><strong>Problème :</strong> Assurer la cohérence des données entre le frontend et le backend, notamment pour les notifications et messages.</p>
+        <p><strong>Solution :</strong> Utilisation de RxJS avec switchMap et polling pour les mises à jour en temps réel. Gestion des états avec Signals Angular.</p>
+    </div>
+
+    <h3>4. Responsive design</h3>
+    <div class="info-box">
+        <p><strong>Problème :</strong> Adapter l'interface pour mobile, tablette et desktop tout en gardant une expérience utilisateur optimale.</p>
+        <p><strong>Solution :</strong> Utilisation de Tailwind CSS avec breakpoints (sm, md, lg). Design mobile-first avec adaptation progressive pour les écrans plus grands.</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h1>PARTIE 6 : QUESTIONS/RÉPONSES POTENTIELLES (2 minutes)</h1>
+
+    <h2>6.1 Questions techniques</h2>
+
+    <div class="highlight-box">
+        <h3>❓ Pourquoi avoir choisi Angular plutôt que React ?</h3>
+        <p><strong>Réponse :</strong> "Angular est un framework complet avec tout inclus (routing, forms, HTTP client), ce qui réduit le nombre de dépendances externes. Le typage TypeScript natif offre une meilleure sécurité de type. Pour un projet de cette envergure, l'architecture structurée d'Angular facilite la maintenance et l'évolution."</p>
+    </div>
+
+    <div class="highlight-box">
+        <h3>❓ Comment fonctionne l'authentification JWT ?</h3>
+        <p><strong>Réponse :</strong> "Lors de la connexion, le backend vérifie les identifiants. Si valides, il génère un token JWT contenant les informations de l'utilisateur (ID, email, rôles). Ce token est signé avec une clé secrète. Le frontend stocke ce token et l'envoie dans l'en-tête Authorization de chaque requête. Le backend vérifie la signature et la validité du token avant d'autoriser l'accès."</p>
+    </div>
+
+    <div class="highlight-box">
+        <h3>❓ Comment avez-vous géré la sécurité ?</h3>
+        <p><strong>Réponse :</strong> "Plusieurs niveaux de sécurité : 1) Authentification JWT avec expiration, 2) Hashage des mots de passe avec bcrypt, 3) Validation des données côté serveur avec Symfony Validator, 4) Requêtes SQL paramétrées avec Doctrine pour éviter les injections, 5) Protection CSRF sur les formulaires, 6) Validation stricte des uploads de fichiers."</p>
+    </div>
+
+    <div class="highlight-box">
+        <h3>❓ Pourquoi avoir séparé frontend et backend ?</h3>
+        <p><strong>Réponse :</strong> "Cette séparation offre plusieurs avantages : 1) Développement indépendant des deux parties, 2) Possibilité de développer une application mobile utilisant la même API, 3) Meilleure scalabilité (on peut mettre le frontend et le backend sur des serveurs différents), 4) Séparation des responsabilités (UI vs logique métier)."</p>
+    </div>
+
+    <div class="highlight-box">
+        <h3>❓ Comment fonctionne le système de réservation ?</h3>
+        <p><strong>Réponse :</strong> "Le processus se déroule en plusieurs étapes : 1) L'utilisateur fait une demande (statut PENDING), 2) Le système vérifie les conflits de dates avec d'autres réservations, 3) Une notification est créée pour le propriétaire, 4) Le propriétaire accepte ou refuse, 5) Si accepté, les dates sont bloquées et le statut passe à CONFIRMED. Toute cette logique est gérée par un service BookingManager dédié."</p>
+    </div>
+
+    <div class="highlight-box">
+        <h3>❓ Quels sont les principaux défis rencontrés ?</h3>
+        <p><strong>Réponse :</strong> "Les principaux défis ont été : 1) La gestion des disponibilités avec les réservations en attente, résolu avec un système de compteurs prévisionnels, 2) L'upload de fichiers multiples avec validation, résolu avec un service dédié, 3) La synchronisation des données en temps réel, résolu avec RxJS et polling, 4) Le responsive design, résolu avec Tailwind CSS et une approche mobile-first."</p>
+    </div>
+
+    <h2>6.2 Questions sur les compétences</h2>
+
+    <div class="highlight-box">
+        <h3>❓ Quelles compétences avez-vous développées ?</h3>
+        <p><strong>Réponse :</strong> "J'ai développé des compétences en : 1) Développement frontend moderne avec Angular et TypeScript, 2) Développement backend avec Symfony et PHP, 3) Gestion de base de données avec Doctrine ORM, 4) Sécurité web (JWT, validation, protection), 5) Design responsive avec Tailwind CSS, 6) Gestion de projet et organisation du code."</p>
+    </div>
+
+    <div class="highlight-box">
+        <h3>❓ Comment avez-vous organisé votre travail ?</h3>
+        <p><strong>Réponse :</strong> "J'ai structuré le projet en 5 phases : 1) Backend (4 semaines) - Configuration, entités, authentification, 2) Frontend (4 semaines) - Pages, authentification, tableaux de bord, 3) Fonctionnalités avancées (3 semaines) - Messagerie, avis, favoris, 4) Design et UX (2 semaines) - Responsive, mode sombre, 5) Tests et finalisation (2 semaines). J'ai utilisé Git pour la gestion de version."</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h1>PARTIE 7 : DÉMONSTRATION ET CODE (Optionnel - si demandé)</h1>
+
+    <h2>7.1 Extrait de code significatif</h2>
+
+    <h3>Exemple : Création d'une réservation (Backend)</h3>
+    <pre style="background-color: #1F2937; color: #F9FAFB; padding: 20px; border-radius: 8px; overflow-x: auto;"><code>public function createBooking(BookingRequest $request, User $user, Unit $unit): Booking
+{
+    // Vérifier les conflits de dates
+    $conflicts = $this->bookingRepository->findConflictingBookings(
+        $unit,
+        $request->getStartDate(),
+        $request->getEndDate()
+    );
+    
+    if (count($conflicts) > 0) {
+        throw new \Exception('L\'unité n\'est pas disponible');
+    }
+    
+    $booking = new Booking();
+    $booking->setUnit($unit);
+    $booking->setTenant($user);
+    $booking->setStartDate($request->getStartDate());
+    $booking->setEndDate($request->getEndDate());
+    $booking->setStatus(BookingStatus::PENDING);
+    
+    $this->em->persist($booking);
+    $this->em->flush();
+    
+    // Notification au propriétaire
+    $this->notificationService->notifyOwnerNewBooking($booking);
+    
+    return $booking;
+}</code></pre>
+
+    <h3>Exemple : Service d'authentification (Frontend)</h3>
+    <pre style="background-color: #1F2937; color: #F9FAFB; padding: 20px; border-radius: 8px; overflow-x: auto;"><code>login(email: string, password: string): Observable&lt;LoginResponse&gt; {
+  return this.http.post&lt;LoginResponse&gt;(
+    `${this.baseUrl}/login`,
+    { email, password }
+  ).pipe(
+    tap(response => {
+      if (response.token) {
+        localStorage.setItem('token', response.token);
+        this.currentUser.set(response.user);
+      }
+    })
+  );
+}</code></pre>
+
+    <h2>7.2 Structure du projet</h2>
+
+    <pre style="background-color: #F3F4F6; padding: 20px; border-radius: 8px;">
+Coliving-backend/
+├── backend/
+│   ├── src/
+│   │   ├── Controller/        # Contrôleurs API
+│   │   ├── Entity/            # Entités Doctrine
+│   │   ├── Repository/        # Repositories
+│   │   ├── Service/          # Services métier
+│   │   └── DataFixtures/      # Données de test
+│   ├── config/
+│   │   └── packages/          # Configuration Symfony
+│   └── migrations/           # Migrations base de données
+│
+└── frontend/
+    └── src/
+        └── app/
+            ├── core/          # Services, guards, interceptors
+            ├── features/      # Composants par fonctionnalité
+            ├── shared/        # Composants réutilisables
+            └── app.routes.ts  # Configuration routing
+    </pre>
+
+    <div class="page-break"></div>
+
+    <h1>PARTIE 8 : CONCLUSION ET PERSPECTIVES (2 minutes)</h1>
+
+    <h2>8.1 Bilan du projet</h2>
+
+    <div class="success-box">
+        <h3>✅ Réalisations :</h3>
+        <ul>
+            <li>Application web complète et fonctionnelle</li>
+            <li>Architecture moderne et maintenable</li>
+            <li>Sécurité implémentée à tous les niveaux</li>
+            <li>Design responsive et moderne</li>
+            <li>Fonctionnalités avancées (messagerie, avis, favoris)</li>
+        </ul>
+    </div>
+
+    <h2>8.2 Apprentissages</h2>
+
+    <ul>
+        <li><strong>Techniques :</strong> Maîtrise d'Angular et Symfony, gestion de base de données, sécurité web</li>
+        <li><strong>Méthodologiques :</strong> Organisation du travail, gestion de projet, documentation</li>
+        <li><strong>Professionnelles :</strong> Développement d'une application complète de A à Z</li>
+    </ul>
+
+    <h2>8.3 Perspectives d'évolution</h2>
+
+    <ul>
+        <li><strong>Application mobile :</strong> Utilisation de la même API avec React Native ou Flutter</li>
+        <li><strong>Paiement en ligne :</strong> Intégration Stripe ou PayPal</li>
+        <li><strong>WebSockets :</strong> Remplacement du polling par WebSockets pour la messagerie</li>
+        <li><strong>Multi-langue :</strong> Internationalisation (i18n)</li>
+        <li><strong>Tests automatisés :</strong> Tests unitaires et d'intégration</li>
+        <li><strong>CI/CD :</strong> Pipeline de déploiement automatique</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <h1>ANNEXE : RÉSUMÉ TECHNIQUE RAPIDE</h1>
+
+    <h2>Stack technique complète</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Catégorie</th>
+                <th>Technologie</th>
+                <th>Version</th>
+                <th>Usage</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Frontend Framework</strong></td>
+                <td>Angular</td>
+                <td>18</td>
+                <td>Framework principal</td>
+            </tr>
+            <tr>
+                <td><strong>Langage Frontend</strong></td>
+                <td>TypeScript</td>
+                <td>5.8</td>
+                <td>Typage statique</td>
+            </tr>
+            <tr>
+                <td><strong>Styling</strong></td>
+                <td>Tailwind CSS</td>
+                <td>3.4</td>
+                <td>Framework CSS utility-first</td>
+            </tr>
+            <tr>
+                <td><strong>Programmation réactive</strong></td>
+                <td>RxJS</td>
+                <td>7.8</td>
+                <td>Gestion des flux asynchrones</td>
+            </tr>
+            <tr>
+                <td><strong>Cartes</strong></td>
+                <td>Leaflet</td>
+                <td>1.9</td>
+                <td>Cartes interactives</td>
+            </tr>
+            <tr>
+                <td><strong>Backend Framework</strong></td>
+                <td>Symfony</td>
+                <td>7.1</td>
+                <td>Framework principal</td>
+            </tr>
+            <tr>
+                <td><strong>Langage Backend</strong></td>
+                <td>PHP</td>
+                <td>8.2+</td>
+                <td>Langage serveur</td>
+            </tr>
+            <tr>
+                <td><strong>ORM</strong></td>
+                <td>Doctrine</td>
+                <td>3.5</td>
+                <td>Gestion base de données</td>
+            </tr>
+            <tr>
+                <td><strong>Authentification</strong></td>
+                <td>Lexik JWT</td>
+                <td>3.1</td>
+                <td>Tokens JWT</td>
+            </tr>
+            <tr>
+                <td><strong>Base de données</strong></td>
+                <td>PostgreSQL/MySQL</td>
+                <td>-</td>
+                <td>Stockage des données</td>
+            </tr>
+            <tr>
+                <td><strong>CORS</strong></td>
+                <td>Nelmio CORS</td>
+                <td>2.6</td>
+                <td>Gestion CORS</td>
+            </tr>
+            <tr>
+                <td><strong>API</strong></td>
+                <td>API Platform</td>
+                <td>-</td>
+                <td>Framework API REST</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Extensions et outils de développement</h2>
+
+    <ul>
+        <li><strong>Doctrine Migrations :</strong> Gestion des versions de schéma</li>
+        <li><strong>Doctrine Fixtures :</strong> Peuplement de la base de données</li>
+        <li><strong>Symfony Maker Bundle :</strong> Génération de code (dev)</li>
+        <li><strong>Web Profiler :</strong> Outil de débogage (dev)</li>
+        <li><strong>Angular CLI :</strong> Outils de développement Angular</li>
+        <li><strong>PostCSS & Autoprefixer :</strong> Traitement CSS</li>
+        <li><strong>Git :</strong> Gestion de version</li>
+    </ul>
+
+    <h2>Commandes importantes</h2>
+
+    <h3>Backend (Symfony) :</h3>
+    <ul>
+        <li><code>composer install</code> - Installer les dépendances</li>
+        <li><code>php bin/console doctrine:migrations:migrate</code> - Appliquer les migrations</li>
+        <li><code>php bin/console doctrine:fixtures:load</code> - Charger les fixtures</li>
+        <li><code>symfony server:start</code> - Démarrer le serveur</li>
+    </ul>
+
+    <h3>Frontend (Angular) :</h3>
+    <ul>
+        <li><code>npm install</code> - Installer les dépendances</li>
+        <li><code>ng serve</code> - Démarrer le serveur de développement</li>
+        <li><code>ng build</code> - Compiler pour la production</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <h1>CONSEILS POUR LA PRÉSENTATION</h1>
+
+    <div class="info-box">
+        <h2>📊 Structure PowerPoint recommandée :</h2>
+        <ol>
+            <li><strong>Slide 1 :</strong> Titre + Nom</li>
+            <li><strong>Slide 2 :</strong> Présentation du projet (contexte, objectifs)</li>
+            <li><strong>Slide 3 :</strong> Architecture générale (schéma)</li>
+            <li><strong>Slide 4-5 :</strong> Stack technique (Frontend/Backend)</li>
+            <li><strong>Slide 6-8 :</strong> Fonctionnalités principales (avec captures d'écran)</li>
+            <li><strong>Slide 9 :</strong> Sécurité et performances</li>
+            <li><strong>Slide 10 :</strong> Défis et solutions</li>
+            <li><strong>Slide 11 :</strong> Démonstration (si possible)</li>
+            <li><strong>Slide 12 :</strong> Conclusion et perspectives</li>
+        </ol>
+    </div>
+
+    <div class="highlight-box">
+        <h2>💡 Astuces pour réussir :</h2>
+        <ul>
+            <li><strong>Préparez des captures d'écran</strong> de l'application en fonctionnement</li>
+            <li><strong>Montrez du code</strong> si on vous le demande (extraits significatifs)</li>
+            <li><strong>Soyez précis</strong> sur les versions des technologies utilisées</li>
+            <li><strong>Expliquez vos choix</strong> techniques (pourquoi Angular, pourquoi Symfony)</li>
+            <li><strong>Mentionnez les défis</strong> rencontrés et comment vous les avez résolus</li>
+            <li><strong>Restez dans le temps</strong> : 35 minutes, gardez 5 minutes pour les questions</li>
+        </ul>
+    </div>
+
+    <div class="success-box">
+        <h2>✅ Points forts à mettre en avant :</h2>
+        <ul>
+            <li>Architecture moderne et professionnelle</li>
+            <li>Sécurité implémentée à tous les niveaux</li>
+            <li>Design responsive et moderne</li>
+            <li>Fonctionnalités complètes et abouties</li>
+            <li>Code organisé et maintenable</li>
+            <li>Utilisation de technologies récentes et performantes</li>
+        </ul>
+    </div>
+
+    <div style="margin-top: 50px; padding-top: 20px; border-top: 2px solid #E5E7EB; text-align: center; color: #6B7280;">
+        <p><strong>Bonne chance pour votre présentation ! 🚀</strong></p>
+    </div>
+
+</body>
+</html>
+

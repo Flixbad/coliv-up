@@ -1,0 +1,299 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// Leaflet styles
+@import 'leaflet/dist/leaflet.css';
+
+@layer base {
+  :root {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+// Dark mode support
+[data-theme="dark"] {
+  @apply bg-gray-900 text-gray-100;
+  
+  body {
+    @apply bg-gray-900 text-gray-100;
+  }
+
+  header {
+    @apply bg-gray-800 border-gray-700;
+  }
+
+  .bg-white {
+    @apply bg-gray-800;
+  }
+
+  .text-gray-900 {
+    @apply text-gray-100;
+  }
+
+  .text-gray-800 {
+    @apply text-gray-200;
+  }
+
+  .text-gray-700 {
+    @apply text-gray-300;
+  }
+
+  .text-gray-600 {
+    @apply text-gray-400;
+  }
+
+  .text-gray-500 {
+    color: rgb(156 163 175) !important; /* gray-400 */
+  }
+
+  .text-gray-400 {
+    color: rgb(156 163 175) !important; /* gray-400 */
+  }
+
+  .border-gray-200 {
+    @apply border-gray-700;
+  }
+
+  .border-gray-300 {
+    @apply border-gray-600;
+  }
+
+  .bg-gray-50 {
+    @apply bg-gray-900;
+  }
+
+  .bg-gray-100 {
+    @apply bg-gray-800;
+  }
+
+  // Assurer que les textes sur fond sombre sont visibles
+  .text-black {
+    @apply text-white;
+  }
+
+  // Popups et modales
+  .leaflet-popup-content-wrapper {
+    background: rgba(17, 24, 39, 0.95) !important;
+    color: white !important;
+  }
+
+  .leaflet-popup-content {
+    color: white !important;
+  }
+
+  .leaflet-popup-tip {
+    background: rgba(17, 24, 39, 0.95) !important;
+  }
+}
+
+// ============================================
+// ANIMATIONS ET TRANSITIONS
+// ============================================
+
+@layer utilities {
+  // Animations au scroll (fade-in)
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  // Classes d'animation - Plus visibles et plus longues
+  .animate-fade-in-up {
+    opacity: 0;
+    transform: translateY(50px);
+    animation: fadeInUp 1s ease-out forwards !important;
+  }
+
+  .animate-fade-in {
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out forwards !important;
+  }
+
+  .animate-slide-in-right {
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: slideInRight 0.8s ease-out forwards !important;
+  }
+
+  .animate-scale-in {
+    opacity: 0;
+    transform: scale(0.85);
+    animation: scaleIn 0.8s ease-out forwards !important;
+  }
+}
+
+// Animation au scroll (Intersection Observer)
+.fade-in-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Micro-interactions
+@layer utilities {
+  .interactive {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    
+    &:hover {
+      transform: translateY(-4px) !important;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+    }
+    
+    &:active {
+      transform: translateY(-2px) !important;
+    }
+  }
+}
+
+// Transitions de page (déjà gérées par withViewTransitions)
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+// Animations pour les cartes de propriétés
+@layer utilities {
+  .property-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    
+    &:hover {
+      transform: translateY(-10px) scale(1.03) !important;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2) !important;
+    }
+  }
+}
+
+// Animations pour les boutons
+@layer utilities {
+  .btn-animated {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease !important;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    &:hover {
+      transform: scale(1.05) !important;
+      
+      &::before {
+        width: 400px;
+        height: 400px;
+      }
+    }
+    
+    &:active {
+      transform: scale(0.95) !important;
+    }
+  }
+}
+
+// Loading skeleton animation
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 0%,
+    #e0e0e0 50%,
+    #f0f0f0 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+[data-theme="dark"] .skeleton {
+  background: linear-gradient(
+    90deg,
+    #374151 0%,
+    #4b5563 50%,
+    #374151 100%
+  );
+  background-size: 1000px 100%;
+}
+
+// Smooth scroll behavior
+html {
+  scroll-behavior: smooth;
+}
+
+// Performance optimizations
+img {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+// Reduce motion for users who prefer it
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

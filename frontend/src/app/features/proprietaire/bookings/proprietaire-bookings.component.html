@@ -1,0 +1,174 @@
+<div>
+  <header class="flex justify-between items-center mb-8">
+    <h1 class="text-2xl font-semibold text-gray-900">Demandes de réservation</h1>
+    <div class="flex gap-2">
+      <button
+        (click)="loadBookings('all')"
+        [class.bg-gray-900]="selectedStatus() === 'all'"
+        [class.text-white]="selectedStatus() === 'all'"
+        [class.bg-gray-100]="selectedStatus() !== 'all'"
+        [class.text-gray-700]="selectedStatus() !== 'all'"
+        class="px-4 py-2 rounded-lg font-medium transition-colors text-sm"
+      >
+        Toutes
+      </button>
+      <button
+        (click)="loadBookings('pending')"
+        [class.bg-gray-900]="selectedStatus() === 'pending'"
+        [class.text-white]="selectedStatus() === 'pending'"
+        [class.bg-gray-100]="selectedStatus() !== 'pending'"
+        [class.text-gray-700]="selectedStatus() !== 'pending'"
+        class="px-4 py-2 rounded-lg font-medium transition-colors text-sm"
+      >
+        En attente
+      </button>
+      <button
+        (click)="loadBookings('confirmed')"
+        [class.bg-gray-900]="selectedStatus() === 'confirmed'"
+        [class.text-white]="selectedStatus() === 'confirmed'"
+        [class.bg-gray-100]="selectedStatus() !== 'confirmed'"
+        [class.text-gray-700]="selectedStatus() !== 'confirmed'"
+        class="px-4 py-2 rounded-lg font-medium transition-colors text-sm"
+      >
+        Confirmées
+      </button>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <div class="flex justify-center items-center py-12">
+      <p class="text-gray-500">Chargement...</p>
+    </div>
+  } @else if (error()) {
+    <div class="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
+      {{ error() }}
+    </div>
+  } @else if (bookings().length === 0) {
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-12 text-center">
+      <p class="text-gray-500">Aucune demande de réservation pour le moment.</p>
+    </div>
+  } @else {
+    <!-- Demandes en attente -->
+    @if (getPendingBookings().length > 0) {
+      <div class="mb-8">
+        <h2 class="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+          <span class="w-1 h-6 bg-yellow-500 rounded-full"></span>
+          En attente ({{ getPendingBookings().length }})
+        </h2>
+        <div class="space-y-4">
+          @for (booking of getPendingBookings(); track booking.id) {
+            <div class="bg-white rounded-lg shadow-sm border-2 border-yellow-200 p-6">
+              <div class="flex justify-between items-start mb-4">
+                <div class="flex-1">
+                  <div class="flex items-center gap-4 mb-2">
+                    <h3 class="text-lg font-semibold text-gray-900">
+                      {{ booking.unit?.label }} - {{ booking.unit?.property?.name }}
+                    </h3>
+                    <span [class]="'px-3 py-1 rounded-full text-xs font-medium ' + getStatusClass(booking.status)">
+                      {{ getStatusLabel(booking.status) }}
+                    </span>
+                  </div>
+                  <p class="text-sm text-gray-600 mb-2">
+                    <strong>Locataire:</strong> {{ booking.tenant?.firstName }} {{ booking.tenant?.lastName }} ({{ booking.tenant?.email }})
+                  </p>
+                  <div class="flex items-center gap-6 text-sm text-gray-600">
+                    <span><strong>Arrivée:</strong> {{ booking.startDate | date:'dd/MM/yyyy' }}</span>
+                    <span><strong>Départ:</strong> {{ booking.endDate | date:'dd/MM/yyyy' }}</span>
+                    <span><strong>Résidents:</strong> {{ booking.occupants }}</span>
+                  </div>
+                  @if (booking.notes) {
+                    <p class="text-sm text-gray-600 mt-2"><strong>Notes:</strong> {{ booking.notes }}</p>
+                  }
+                </div>
+                <div class="flex gap-2 ml-4">
+                  <button
+                    (click)="acceptBooking(booking.id)"
+                    class="px-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition-colors text-sm"
+                  >
+                    Accepter
+                  </button>
+                  <button
+                    (click)="rejectBooking(booking.id)"
+                    class="px-4 py-2 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors text-sm"
+                  >
+                    Refuser
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Demandes confirmées -->
+    @if (getConfirmedBookings().length > 0) {
+      <div class="mb-8">
+        <h2 class="text-xl font-semibold text-gray-900 mb-4 flex items-center gap-2">
+          <span class="w-1 h-6 bg-green-500 rounded-full"></span>
+          Confirmées ({{ getConfirmedBookings().length }})
+        </h2>
+        <div class="space-y-4">
+          @for (booking of getConfirmedBookings(); track booking.id) {
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+              <div class="flex justify-between items-start">
+                <div class="flex-1">
+                  <div class="flex items-center gap-4 mb-2">
+                    <h3 class="text-lg font-semibold text-gray-900">
+                      {{ booking.unit?.label }} - {{ booking.unit?.property?.name }}
+                    </h3>
+                    <span [class]="'px-3 py-1 rounded-full text-xs font-medium ' + getStatusClass(booking.status)">
+                      {{ getStatusLabel(booking.status) }}
+                    </span>
+                  </div>
+                  <p class="text-sm text-gray-600 mb-2">
+                    <strong>Locataire:</strong> {{ booking.tenant?.firstName }} {{ booking.tenant?.lastName }} ({{ booking.tenant?.email }})
+                  </p>
+                  <div class="flex items-center gap-6 text-sm text-gray-600">
+                    <span><strong>Arrivée:</strong> {{ booking.startDate | date:'dd/MM/yyyy' }}</span>
+                    <span><strong>Départ:</strong> {{ booking.endDate | date:'dd/MM/yyyy' }}</span>
+                    <span><strong>Résidents:</strong> {{ booking.occupants }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Autres demandes -->
+    @if (getOtherBookings().length > 0) {
+      <div>
+        <h2 class="text-xl font-semibold text-gray-900 mb-4">Autres ({{ getOtherBookings().length }})</h2>
+        <div class="space-y-4">
+          @for (booking of getOtherBookings(); track booking.id) {
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 opacity-75">
+              <div class="flex justify-between items-start">
+                <div class="flex-1">
+                  <div class="flex items-center gap-4 mb-2">
+                    <h3 class="text-lg font-semibold text-gray-900">
+                      {{ booking.unit?.label }} - {{ booking.unit?.property?.name }}
+                    </h3>
+                    <span [class]="'px-3 py-1 rounded-full text-xs font-medium ' + getStatusClass(booking.status)">
+                      {{ getStatusLabel(booking.status) }}
+                    </span>
+                  </div>
+                  <p class="text-sm text-gray-600 mb-2">
+                    <strong>Locataire:</strong> {{ booking.tenant?.firstName }} {{ booking.tenant?.lastName }} ({{ booking.tenant?.email }})
+                  </p>
+                  <div class="flex items-center gap-6 text-sm text-gray-600">
+                    <span><strong>Arrivée:</strong> {{ booking.startDate | date:'dd/MM/yyyy' }}</span>
+                    <span><strong>Départ:</strong> {{ booking.endDate | date:'dd/MM/yyyy' }}</span>
+                    <span><strong>Résidents:</strong> {{ booking.occupants }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  }
+</div>
+

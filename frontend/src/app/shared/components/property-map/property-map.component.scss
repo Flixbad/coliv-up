@@ -1,0 +1,68 @@
+// Styles spécifiques pour la carte si nécessaire
+
+:host ::ng-deep {
+  .custom-property-marker {
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    
+    &:hover {
+      transform: scale(1.15);
+      z-index: 1000;
+    }
+  }
+
+  .leaflet-popup-content-wrapper {
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    background: rgba(0, 0, 0, 0.85) !important;
+    backdrop-filter: blur(10px);
+  }
+
+  .leaflet-popup-content {
+    margin: 0;
+  }
+
+  .leaflet-popup-tip {
+    background: rgba(0, 0, 0, 0.85) !important;
+  }
+
+  // Texte en blanc dans la popup
+  .map-popup-content {
+    color: white !important;
+    
+    h3, p, a {
+      color: white !important;
+    }
+    
+    svg {
+      color: white !important;
+    }
+  }
+
+  // Mode sombre
+  [data-theme="dark"] {
+    .leaflet-popup-content-wrapper {
+      background: rgba(17, 24, 39, 0.95) !important;
+      border: 1px solid rgba(75, 85, 99, 0.5);
+    }
+
+    .leaflet-popup-tip {
+      background: rgba(17, 24, 39, 0.95) !important;
+    }
+
+    .map-popup-content {
+      color: white !important;
+      
+      h3, p, a, span {
+        color: white !important;
+      }
+      
+      svg {
+        color: white !important;
+      }
+    }
+  }
+}
+

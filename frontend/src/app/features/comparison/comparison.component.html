@@ -1,0 +1,116 @@
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <header class="mb-8 flex items-center justify-between">
+    <div>
+      <h1 class="text-4xl font-extrabold text-gray-900 mb-2 flex items-center gap-3">
+        <svg class="w-10 h-10 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/>
+        </svg>
+        Comparaison
+      </h1>
+      <p class="text-gray-600">Comparez jusqu'à {{ comparisonService.count() }}/3 propriétés</p>
+    </div>
+    @if (comparisonService.count() > 0) {
+      <button
+        (click)="comparisonService.clear()"
+        class="px-4 py-2 bg-red-500 text-white rounded-xl font-bold hover:bg-red-600 transition-all"
+      >
+        Tout effacer
+      </button>
+    }
+  </header>
+
+  @if (comparisonService.count() === 0) {
+    <div class="text-center py-20 bg-white rounded-2xl shadow-xl border-2 border-gray-200">
+      <svg class="w-24 h-24 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/>
+      </svg>
+      <p class="text-gray-500 text-xl font-medium mb-2">Aucune propriété à comparer</p>
+      <p class="text-gray-400">Ajoutez des propriétés depuis la liste pour les comparer</p>
+    </div>
+  } @else {
+    <div class="overflow-x-auto">
+      <table class="w-full bg-white rounded-2xl shadow-xl border-2 border-gray-200">
+        <thead class="bg-gradient-to-r from-purple-50 to-pink-50">
+          <tr>
+            <th class="px-6 py-4 text-left text-sm font-bold text-gray-700">Propriété</th>
+            @for (property of comparisonService.properties(); track property.id) {
+              <th class="px-6 py-4 text-center min-w-[300px]">
+                <div class="relative">
+                  <img
+                    [src]="coverPhoto(property) || '/assets/placeholder.jpg'"
+                    [alt]="property.name"
+                    loading="lazy"
+                    class="w-full h-48 object-cover rounded-xl mb-4"
+                  />
+                  <button
+                    (click)="comparisonService.remove(property.id)"
+                    class="absolute top-2 right-2 p-2 bg-red-500 text-white rounded-full hover:bg-red-600"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                  </button>
+                  <h3 class="font-bold text-gray-900">{{ property.name }}</h3>
+                  <p class="text-sm text-gray-600">{{ property.city }}, {{ property.country }}</p>
+                </div>
+              </th>
+            }
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          <tr>
+            <td class="px-6 py-4 font-semibold text-gray-700">Prix</td>
+            @for (property of comparisonService.properties(); track property.id) {
+              <td class="px-6 py-4 text-center">
+                @if (getMinPrice(property) === getMaxPrice(property)) {
+                  <span class="text-2xl font-bold text-gray-900">{{ getMinPrice(property) | currency:'EUR':'symbol':'1.0-0' }}/mois</span>
+                } @else {
+                  <span class="text-2xl font-bold text-gray-900">{{ getMinPrice(property) | currency:'EUR':'symbol':'1.0-0' }} - {{ getMaxPrice(property) | currency:'EUR':'symbol':'1.0-0' }}/mois</span>
+                }
+              </td>
+            }
+          </tr>
+          <tr>
+            <td class="px-6 py-4 font-semibold text-gray-700">Unités disponibles</td>
+            @for (property of comparisonService.properties(); track property.id) {
+              <td class="px-6 py-4 text-center">
+                <span class="text-lg font-bold text-green-600">{{ property.availableUnitsCount || 0 }}</span>
+              </td>
+            }
+          </tr>
+          <tr>
+            <td class="px-6 py-4 font-semibold text-gray-700">Capacité max</td>
+            @for (property of comparisonService.properties(); track property.id) {
+              <td class="px-6 py-4 text-center">
+                <span class="text-lg">{{ property.maxOccupancy }} personnes</span>
+              </td>
+            }
+          </tr>
+          <tr>
+            <td class="px-6 py-4 font-semibold text-gray-700">Équipements</td>
+            @for (property of comparisonService.properties(); track property.id) {
+              <td class="px-6 py-4 text-center">
+                <div class="flex flex-wrap gap-2 justify-center">
+                  @for (amenity of property.amenities; track amenity) {
+                    <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-semibold">{{ amenity }}</span>
+                  }
+                </div>
+              </td>
+            }
+          </tr>
+          <tr>
+            <td class="px-6 py-4 font-semibold text-gray-700">Actions</td>
+            @for (property of comparisonService.properties(); track property.id) {
+              <td class="px-6 py-4 text-center">
+                <a [routerLink]="['/property', property.id]" class="inline-block px-6 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl font-bold hover:from-purple-700 hover:to-pink-700 transition-all">
+                  Voir les détails
+                </a>
+              </td>
+            }
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
+

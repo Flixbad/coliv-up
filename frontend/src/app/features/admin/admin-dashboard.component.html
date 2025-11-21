@@ -1,0 +1,33 @@
+<div class="flex gap-8 min-h-[calc(100vh-8rem)]">
+  <aside class="w-64 p-8 bg-gray-50 border-r border-gray-200">
+    <h2 class="text-xl font-semibold text-gray-900 mb-6">Administration</h2>
+    <nav class="flex flex-col gap-2">
+      <a 
+        routerLink="/admin/properties" 
+        routerLinkActive="bg-gray-900 text-white"
+        class="px-4 py-3 rounded-lg text-gray-600 font-medium hover:bg-gray-100 hover:text-gray-900 transition-colors"
+      >
+        Propriétés
+      </a>
+      <a 
+        routerLink="/admin/units" 
+        routerLinkActive="bg-gray-900 text-white"
+        class="px-4 py-3 rounded-lg text-gray-600 font-medium hover:bg-gray-100 hover:text-gray-900 transition-colors"
+      >
+        Unités
+      </a>
+      <a 
+        routerLink="/admin/bookings" 
+        routerLinkActive="bg-gray-900 text-white"
+        class="px-4 py-3 rounded-lg text-gray-600 font-medium hover:bg-gray-100 hover:text-gray-900 transition-colors"
+      >
+        Réservations
+      </a>
+    </nav>
+  </aside>
+
+  <main class="flex-1">
+    <router-outlet />
+  </main>
+</div>
+

@@ -1,0 +1,75 @@
+<div 
+  class="fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center"
+  (click)="closeLightbox()"
+  (keydown)="onKeydown($event)"
+  tabindex="0"
+>
+  <div class="relative max-w-7xl max-h-[90vh] w-full mx-4" (click)="$event.stopPropagation()">
+    <!-- Image principale -->
+    <div class="relative">
+      <img 
+        [src]="images[currentImageIndex()]" 
+        [alt]="'Image ' + (currentImageIndex() + 1)"
+        class="max-h-[90vh] w-auto mx-auto object-contain rounded-lg"
+      />
+      
+      <!-- Bouton fermer -->
+      <button
+        (click)="closeLightbox()"
+        class="absolute top-4 right-4 p-2 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-all text-white"
+        aria-label="Fermer"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <!-- Navigation précédent -->
+      @if (images.length > 1) {
+        <button
+          (click)="previous()"
+          class="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-all text-white"
+          aria-label="Image précédente"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+
+        <!-- Navigation suivant -->
+        <button
+          (click)="next()"
+          class="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-white/20 backdrop-blur-sm rounded-full hover:bg-white/30 transition-all text-white"
+          aria-label="Image suivante"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      }
+
+      <!-- Compteur -->
+      <div class="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-white text-sm font-semibold">
+        {{ currentImageIndex() + 1 }} / {{ images.length }}
+      </div>
+    </div>
+
+    <!-- Miniatures en bas -->
+    @if (images.length > 1) {
+      <div class="mt-4 flex gap-2 justify-center overflow-x-auto pb-2">
+        @for (image of images; track $index) {
+          <button
+            (click)="goTo($index)"
+            class="flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all"
+            [class.border-white]="currentImageIndex() === $index"
+            [class.border-transparent]="currentImageIndex() !== $index"
+            [class.opacity-50]="currentImageIndex() !== $index"
+          >
+            <img [src]="image" [alt]="'Miniature ' + ($index + 1)" class="w-full h-full object-cover" />
+          </button>
+        }
+      </div>
+    }
+  </div>
+</div>
+

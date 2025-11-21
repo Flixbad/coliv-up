@@ -1,0 +1,244 @@
+<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8" (click)="closeMenu()">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-2 flex items-center gap-3">
+      <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+      </svg>
+      Messagerie
+    </h1>
+    <p class="text-gray-600">Communiquez avec les propriétaires et autres locataires</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-250px)]">
+    <!-- Liste des conversations -->
+    <div class="lg:col-span-1 bg-white rounded-2xl shadow-xl border-2 border-purple-100 overflow-hidden flex flex-col">
+      <div class="p-4 border-b border-gray-200 bg-gradient-to-r from-purple-50 to-pink-50">
+        <h2 class="text-lg font-bold text-gray-900">Conversations</h2>
+      </div>
+      
+      <div class="flex-1 overflow-y-auto">
+        @if (loading() && conversations().length === 0) {
+          <div class="p-8 text-center">
+            <svg class="animate-spin h-8 w-8 text-purple-600 mx-auto mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <p class="text-gray-500">Chargement...</p>
+          </div>
+        } @else if (conversations().length === 0) {
+          <div class="p-8 text-center">
+            <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+            <p class="text-gray-500 mb-2">Aucune conversation</p>
+            <p class="text-sm text-gray-400">Vos conversations apparaîtront ici</p>
+          </div>
+        } @else {
+          @for (conversation of conversations(); track conversation.id) {
+            <div
+              class="w-full border-b border-gray-100 hover:bg-purple-50 transition-colors relative"
+              [class.bg-purple-50]="selectedConversation()?.id === conversation.id"
+            >
+              <button
+                (click)="selectConversation(conversation); closeMenu()"
+                class="w-full p-4 text-left"
+              >
+                <div class="flex items-start gap-3">
+                @if (conversation.otherParticipant.photo) {
+                  <img 
+                    [src]="conversation.otherParticipant.photo" 
+                    [alt]="getOtherParticipantName(conversation)"
+                    class="w-12 h-12 rounded-full object-cover border-2 border-purple-200"
+                  />
+                } @else {
+                  <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center text-white font-bold text-lg">
+                    {{ (conversation.otherParticipant.firstName?.[0] || conversation.otherParticipant.email?.[0] || 'U').toUpperCase() }}
+                  </div>
+                }
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between mb-1">
+                    <h3 class="font-semibold text-gray-900 truncate">
+                      {{ getOtherParticipantName(conversation) }}
+                    </h3>
+                    @if (conversation.unreadCount > 0) {
+                      <span class="px-2 py-0.5 bg-purple-600 text-white text-xs font-bold rounded-full">
+                        {{ conversation.unreadCount }}
+                      </span>
+                    }
+                  </div>
+                  @if (conversation.lastMessage) {
+                    <p class="text-sm text-gray-600 truncate mb-1">
+                      {{ conversation.lastMessage.content }}
+                    </p>
+                    <p class="text-xs text-gray-400">
+                      {{ formatTime(conversation.lastMessage.createdAt) }}
+                    </p>
+                  }
+                  @if (conversation.property) {
+                    <p class="text-xs text-purple-600 mt-1 truncate">
+                      📍 {{ conversation.property.name }}
+                    </p>
+                  }
+                </div>
+              </div>
+              </button>
+              
+              <!-- Menu avec 3 points -->
+              <div class="absolute top-2 right-2">
+                <button
+                  (click)="toggleMenu(conversation.id, $event)"
+                  class="p-2 hover:bg-gray-200 rounded-full transition-colors"
+                  type="button"
+                >
+                  <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"/>
+                  </svg>
+                </button>
+                
+                @if (isMenuOpen(conversation.id)) {
+                  <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 z-50">
+                    <button
+                      (click)="deleteConversation(conversation.id, $event)"
+                      class="w-full px-4 py-3 text-left text-red-600 hover:bg-red-50 rounded-lg transition-colors flex items-center gap-2"
+                    >
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                      </svg>
+                      Supprimer la conversation
+                    </button>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+
+    <!-- Zone de chat -->
+    <div class="lg:col-span-2 bg-white rounded-2xl shadow-xl border-2 border-purple-100 overflow-hidden flex flex-col">
+      @if (selectedConversation(); as conversation) {
+        <!-- Header de la conversation -->
+        <div class="p-4 border-b border-gray-200 bg-gradient-to-r from-purple-50 to-pink-50">
+          <div class="flex items-center gap-3">
+            @if (conversation.otherParticipant.photo) {
+              <img 
+                [src]="conversation.otherParticipant.photo" 
+                [alt]="getOtherParticipantName(conversation)"
+                class="w-10 h-10 rounded-full object-cover border-2 border-purple-200"
+              />
+            } @else {
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center text-white font-bold">
+                {{ (conversation.otherParticipant.firstName?.[0] || conversation.otherParticipant.email?.[0] || 'U').toUpperCase() }}
+              </div>
+            }
+            <div>
+              <h2 class="font-bold text-gray-900">{{ getOtherParticipantName(conversation) }}</h2>
+              @if (conversation.property) {
+                <p class="text-sm text-purple-600">{{ conversation.property.name }}</p>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Messages -->
+        <div 
+          #messagesContainer
+          class="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50"
+        >
+          @if (conversation.messages && conversation.messages.length > 0) {
+            @for (message of conversation.messages; track message.id) {
+            <div class="flex" [class.justify-end]="isMyMessage(message)" [class.justify-start]="!isMyMessage(message)">
+              <div 
+                class="max-w-[70%] rounded-2xl px-4 py-2"
+                [class.bg-gradient-to-r]="isMyMessage(message)"
+                [class.from-purple-600]="isMyMessage(message)"
+                [class.to-pink-600]="isMyMessage(message)"
+                [class.text-white]="isMyMessage(message)"
+                [class.bg-white]="!isMyMessage(message)"
+                [class.text-gray-900]="!isMyMessage(message)"
+                [class.border]="!isMyMessage(message)"
+                [class.border-gray-200]="!isMyMessage(message)"
+                [class.shadow-md]="isMyMessage(message)"
+              >
+                @if (!isMyMessage(message)) {
+                  <div class="flex items-center gap-2 mb-1">
+                    @if (message.sender.photo) {
+                      <img 
+                        [src]="message.sender.photo" 
+                        [alt]="message.sender.firstName"
+                        class="w-6 h-6 rounded-full object-cover"
+                      />
+                    }
+                    <span class="text-xs font-semibold">
+                      {{ message.sender.firstName }} {{ message.sender.lastName }}
+                    </span>
+                  </div>
+                }
+                <p class="text-sm whitespace-pre-wrap break-words">{{ message.content }}</p>
+                <div class="flex items-center justify-end gap-2 mt-1">
+                  <span class="text-xs opacity-70">{{ formatTime(message.createdAt) }}</span>
+                  @if (isMyMessage(message) && message.read) {
+                    <svg class="w-4 h-4 text-white opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                  }
+                </div>
+              </div>
+            </div>
+            }
+          } @else {
+            <div class="flex items-center justify-center h-full">
+              <div class="text-center">
+                <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                </svg>
+                <p class="text-gray-500">Aucun message pour le moment</p>
+                <p class="text-sm text-gray-400 mt-2">Envoyez le premier message pour commencer la conversation</p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Formulaire d'envoi -->
+        <div class="p-4 border-t border-gray-200 bg-white">
+          <form [formGroup]="messageForm" (ngSubmit)="sendMessage()" class="flex gap-2">
+            <input
+              type="text"
+              formControlName="content"
+              placeholder="Tapez votre message..."
+              class="flex-1 px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all"
+              (keydown.enter)="sendMessage($event)"
+            />
+            <button
+              type="submit"
+              class="px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-xl font-bold hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              @if (sending()) {
+                <svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+              } @else {
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                </svg>
+              }
+            </button>
+          </form>
+        </div>
+      } @else {
+        <div class="flex-1 flex items-center justify-center p-8">
+          <div class="text-center">
+            <svg class="w-24 h-24 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+            <p class="text-gray-500 text-lg mb-2">Sélectionnez une conversation</p>
+            <p class="text-sm text-gray-400">Choisissez une conversation dans la liste pour commencer à discuter</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+

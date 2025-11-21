@@ -1,0 +1,26 @@
+<div class="flex gap-8 min-h-[calc(100vh-8rem)]">
+  <aside class="w-64 p-8 bg-gray-50 border-r border-gray-200">
+    <h2 class="text-xl font-semibold text-gray-900 mb-6">Mes Propriétés</h2>
+    <nav class="flex flex-col gap-2">
+      <a 
+        routerLink="/proprietaire/properties" 
+        routerLinkActive="bg-gray-900 text-white"
+        class="px-4 py-3 rounded-lg text-gray-600 font-medium hover:bg-gray-100 hover:text-gray-900 transition-colors"
+      >
+        Mes propriétés
+      </a>
+      <a 
+        routerLink="/proprietaire/bookings" 
+        routerLinkActive="bg-gray-900 text-white"
+        class="px-4 py-3 rounded-lg text-gray-600 font-medium hover:bg-gray-100 hover:text-gray-900 transition-colors"
+      >
+        Demandes de réservation
+      </a>
+    </nav>
+  </aside>
+
+  <main class="flex-1">
+    <router-outlet />
+  </main>
+</div>
+

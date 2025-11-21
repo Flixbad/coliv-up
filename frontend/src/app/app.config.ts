@@ -1,0 +1,24 @@
+import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
+import { provideRouter, withComponentInputBinding, withViewTransitions } from '@angular/router';
+import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
+
+import { routes } from './app.routes';
+import { jwtInterceptor } from './core/interceptors/jwt.interceptor';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideRouter(
+      routes,
+      withComponentInputBinding(),
+      withViewTransitions({
+        skipInitialTransition: true,
+        onViewTransitionCreated(transitionInfo) {
+          // Scroll vers le haut lors de chaque transition
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      })
+    ),
+    provideHttpClient(withFetch(), withInterceptors([jwtInterceptor]))
+  ]
+};

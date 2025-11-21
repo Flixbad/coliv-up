@@ -1,0 +1,115 @@
+<div>
+  <header class="mb-8">
+    <h1 class="text-2xl font-semibold text-gray-900 mb-4">Gestion des Réservations</h1>
+    <div class="flex gap-2">
+      <button
+        type="button"
+        [class.bg-gray-900]="selectedStatus() === ''"
+        [class.text-white]="selectedStatus() === ''"
+        [class.bg-white]="selectedStatus() !== ''"
+        [class.text-gray-700]="selectedStatus() !== ''"
+        (click)="loadBookings()"
+        class="px-4 py-2 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors text-sm"
+      >
+        Toutes
+      </button>
+      <button
+        type="button"
+        [class.bg-gray-900]="selectedStatus() === 'pending'"
+        [class.text-white]="selectedStatus() === 'pending'"
+        [class.bg-white]="selectedStatus() !== 'pending'"
+        [class.text-gray-700]="selectedStatus() !== 'pending'"
+        (click)="loadBookings('pending')"
+        class="px-4 py-2 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors text-sm"
+      >
+        En attente
+      </button>
+      <button
+        type="button"
+        [class.bg-gray-900]="selectedStatus() === 'confirmed'"
+        [class.text-white]="selectedStatus() === 'confirmed'"
+        [class.bg-white]="selectedStatus() !== 'confirmed'"
+        [class.text-gray-700]="selectedStatus() !== 'confirmed'"
+        (click)="loadBookings('confirmed')"
+        class="px-4 py-2 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors text-sm"
+      >
+        Confirmées
+      </button>
+      <button
+        type="button"
+        [class.bg-gray-900]="selectedStatus() === 'cancelled'"
+        [class.text-white]="selectedStatus() === 'cancelled'"
+        [class.bg-white]="selectedStatus() !== 'cancelled'"
+        [class.text-gray-700]="selectedStatus() !== 'cancelled'"
+        (click)="loadBookings('cancelled')"
+        class="px-4 py-2 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors text-sm"
+      >
+        Annulées
+      </button>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <div class="flex justify-center items-center py-12">
+      <p class="text-gray-500">Chargement...</p>
+    </div>
+  } @else if (error()) {
+    <div class="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
+      {{ error() }}
+    </div>
+  } @else {
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+      <table class="min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">ID</th>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Unité</th>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Locataire</th>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Dates</th>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Statut</th>
+            <th class="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+          @for (booking of bookings(); track booking.id) {
+            <tr class="hover:bg-gray-50 transition-colors">
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ booking.id }}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ booking.unit?.label || '-' }}</td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{ booking.tenant?.email || '-' }}</td>
+              <td class="px-6 py-4 text-sm text-gray-600">
+                <div>{{ booking.startDate | date:'short' }}</div>
+                <div class="text-gray-400">→ {{ booking.endDate | date:'short' }}</div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <select
+                  [value]="booking.status"
+                  (change)="updateStatus(booking.id, $any($event.target).value)"
+                  class="px-3 py-1 border border-gray-300 rounded-md text-sm focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+                >
+                  <option value="pending">En attente</option>
+                  <option value="confirmed">Confirmée</option>
+                  <option value="cancelled">Annulée</option>
+                  <option value="completed">Terminée</option>
+                </select>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                <button 
+                  type="button" 
+                  (click)="deleteBooking(booking.id)" 
+                  class="px-3 py-1 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors"
+                >
+                  Supprimer
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="px-6 py-12 text-center text-gray-500">Aucune réservation</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
