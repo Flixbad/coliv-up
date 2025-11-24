@@ -1,4 +1,59 @@
+# Dependencies
 /node_modules/
+/vendor/
+/.angular/
+
+# Build outputs
 /dist/
+/build/
+
+# Environment files
 /.env
+/.env.local
+/.env.production
+backend/.env
+backend/.env.local
+backend/.env.production
+
+# IDE
 /.idea
+/.vscode
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Cache
+/var/
+backend/var/cache/
+backend/var/log/
+backend/var/sessions/
+
+# Uploads (garder la structure mais pas les fichiers)
+backend/public/uploads/profiles/*
+backend/public/uploads/properties/*
+backend/public/uploads/units/*
+!backend/public/uploads/profiles/.gitkeep
+!backend/public/uploads/properties/.gitkeep
+!backend/public/uploads/units/.gitkeep
+
+# Symfony
+backend/.phpunit.result.cache
+backend/symfony.lock
+
+# Angular
+frontend/.angular/
+frontend/dist/
+
+# Temporary files
+*.tmp
+*.temp
