@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenue sur Coliv'up</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        .content {
+            margin: 30px 0;
+        }
+        .title {
+            font-size: 26px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .message {
+            font-size: 16px;
+            color: #4b5563;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        .button {
+            display: block;
+            text-align: center;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 25px auto;
+            max-width: 250px;
+        }
+        .features {
+            margin: 30px 0;
+        }
+        .feature {
+            display: flex;
+            align-items: start;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f9fafb;
+            border-radius: 8px;
+        }
+        .feature-icon {
+            font-size: 24px;
+            margin-right: 15px;
+        }
+        .feature-text {
+            flex: 1;
+        }
+        .feature-title {
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 5px;
+        }
+        .feature-desc {
+            color: #6b7280;
+            font-size: 14px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+            font-size: 12px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Coliv'up</div>
+            <p style="color: #6b7280; margin: 0;">Votre plateforme de colocation</p>
+        </div>
+
+        <div class="content">
+            <h1 class="title">Bienvenue {{ user.firstName }} ! 🎉</h1>
+
+            <div class="message">
+                <p>Nous sommes ravis de vous accueillir sur Coliv'up, votre nouvelle plateforme pour trouver la colocation parfaite.</p>
+                <p>Que vous soyez étudiant ou jeune professionnel, nous vous aidons à trouver un logement moderne, flexible et abordable dans les plus belles villes.</p>
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🏠</div>
+                    <div class="feature-text">
+                        <div class="feature-title">Résidences modernes</div>
+                        <div class="feature-desc">Découvrez des espaces de vie confortables et bien équipés</div>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-text">
+                        <div class="feature-title">Tarifs accessibles</div>
+                        <div class="feature-desc">Des prix adaptés aux budgets étudiants et jeunes professionnels</div>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🤝</div>
+                    <div class="feature-text">
+                        <div class="feature-title">Communauté</div>
+                        <div class="feature-desc">Rejoignez une communauté dynamique et bienveillante</div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="{{ appUrl }}" class="button">
+                Découvrir les résidences
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>Vous recevez cet email car vous avez créé un compte sur {{ appName }}.</p>
+            <p style="margin-top: 15px; font-size: 11px; color: #9ca3af;">
+                © {{ "now"|date("Y") }} {{ appName }}. Tous droits réservés.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+

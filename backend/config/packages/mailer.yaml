@@ -1,0 +1,8 @@
+framework:
+    mailer:
+        dsn: '%env(MAILER_DSN)%'
+        # Configuration SMTP pour Mac (localhost)
+        # Pour utiliser un serveur SMTP local comme MailHog: smtp://localhost:1025
+        # Pour utiliser un vrai serveur SMTP: smtp://user:pass@smtp.example.com:587
+        # Pour développement Mac avec Mail.app: smtp://localhost:1025 (si MailHog est installé)
+        # Ou utiliser null://null pour désactiver l'envoi d'emails en développement

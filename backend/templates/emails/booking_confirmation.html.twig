@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation de réservation</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        .content {
+            margin: 30px 0;
+        }
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .success-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #d1fae5;
+            color: #065f46;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .message {
+            font-size: 16px;
+            color: #4b5563;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        .booking-details {
+            background-color: #f9fafb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            font-weight: bold;
+            color: #6b7280;
+        }
+        .detail-value {
+            color: #1f2937;
+        }
+        .button {
+            display: block;
+            text-align: center;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 25px auto;
+            max-width: 250px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+            font-size: 12px;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Coliv'up</div>
+            <p style="color: #6b7280; margin: 0;">Votre plateforme de colocation</p>
+        </div>
+
+        <div class="content">
+            <div style="text-align: center;">
+                <span class="success-badge">✓ Réservation confirmée</span>
+            </div>
+
+            <h1 class="title">Votre réservation a été confirmée !</h1>
+
+            <div class="message">
+                <p>Bonjour {{ user.firstName }},</p>
+                <p>Nous avons le plaisir de vous confirmer votre réservation. Voici les détails :</p>
+            </div>
+
+            <div class="booking-details">
+                <div class="detail-row">
+                    <span class="detail-label">Résidence :</span>
+                    <span class="detail-value">{{ booking.propertyName }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Chambre :</span>
+                    <span class="detail-value">{{ booking.unitName }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Date d'arrivée :</span>
+                    <span class="detail-value">{{ booking.startDate|date('d/m/Y') }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Date de départ :</span>
+                    <span class="detail-value">{{ booking.endDate|date('d/m/Y') }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Prix total :</span>
+                    <span class="detail-value" style="font-size: 18px; font-weight: bold; color: #9333ea;">{{ booking.totalPrice }}€</span>
+                </div>
+            </div>
+
+            <div class="message">
+                <p>Le propriétaire va examiner votre demande et vous contactera prochainement pour finaliser les détails.</p>
+                <p>Vous pouvez suivre l'état de votre réservation depuis votre tableau de bord.</p>
+            </div>
+
+            <a href="{{ appUrl }}/dashboard" class="button">
+                Accéder à mon tableau de bord
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>Vous recevez cet email car vous avez effectué une réservation sur {{ appName }}.</p>
+            <p style="margin-top: 15px; font-size: 11px; color: #9ca3af;">
+                © {{ "now"|date("Y") }} {{ appName }}. Tous droits réservés.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+
